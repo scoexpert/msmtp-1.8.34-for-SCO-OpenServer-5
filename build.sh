@@ -12,6 +12,11 @@
 #
 # Output: msmtp-1.8.34/src/msmtp
 set -e
+# Root's umask on the build box is 0077, and a non-login shell never reads
+# /etc/profile, where SCO sets it to 022. Anything built and tarred here comes
+# out unreadable to every user but root unless this is set.
+umask 022
+
 SCRIPT_DIR=`cd \`dirname "$0"\` && pwd`
 VERSION=1.8.34
 SRCDIR=msmtp-${VERSION}
