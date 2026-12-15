@@ -37,7 +37,7 @@ up, there is nothing to do.
 
 **CA bundle.** msmtp checks the mail server's certificate against
 `/usr/local/etc/ssl/cert.pem` and will not send without that file. Our
-[curl build](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+[curl build](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
 installs it, so install curl first and you have both the bundle and the means
 to fetch this binary. Check with `ls -l /usr/local/etc/ssl/cert.pem`. If it is
 missing, download [cacert.pem](https://curl.se/ca/cacert.pem) on another
@@ -47,7 +47,7 @@ computer, copy it across and save it under that name.
 
 ```sh
 # On the SCO box:
-curl -Lo /usr/local/bin/msmtp https://github.com/tachytelic/msmtp-1.8.34-for-SCO-OpenServer-5/releases/download/v1.0.0/msmtp
+curl -Lo /usr/local/bin/msmtp https://github.com/scoexpert/msmtp-1.8.34-for-SCO-OpenServer-5/releases/download/v1.0.0/msmtp
 chmod 755 /usr/local/bin/msmtp
 msmtp --version
 ```
@@ -58,7 +58,7 @@ Fetch the example settings file and edit the five lines that name your mail
 service:
 
 ```sh
-curl -Lo /usr/local/etc/msmtprc https://github.com/tachytelic/msmtp-1.8.34-for-SCO-OpenServer-5/releases/download/v1.0.0/msmtprc.example
+curl -Lo /usr/local/etc/msmtprc https://github.com/scoexpert/msmtp-1.8.34-for-SCO-OpenServer-5/releases/download/v1.0.0/msmtprc.example
 vi /usr/local/etc/msmtprc
 ```
 
@@ -130,7 +130,7 @@ Microsoft 365 connector that accepts mail from your fixed IP address.
 
 `build.sh` builds natively on OpenServer 5.0.7 with GCC 3.4.6 and a static
 OpenSSL 3.5.0 (see our
-[OpenSSL build](https://github.com/tachytelic/OpenSSL-3.5.0-for-SCO-OpenServer-5)).
+[OpenSSL build](https://github.com/scoexpert/OpenSSL-3.5.0-for-SCO-OpenServer-5)).
 Unpack [msmtp-1.8.34.tar.xz](https://marlam.de/msmtp/releases/msmtp-1.8.34.tar.xz)
 next to it and run it. The patch is small:
 
@@ -165,7 +165,7 @@ libiberty (LGPL). The patch and build script are released under MIT.
 
 ## See also
 
-- [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5):
+- [curl-7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5):
   the natural first install on a fresh SCO box, and the source of the CA bundle.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/):
   the full list of builds, on scoexpert.com.
